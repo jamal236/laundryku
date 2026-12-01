@@ -1,0 +1,45 @@
+@extends("layouts.admin")
+@section("title", "Upload Foto")
+@section("page_title", "Upload Foto")
+@section("page_subtitle", "Tambah foto ke galeri landing page")
+
+@section("content")
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{ route("admin.galleries.store") }}" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label">Foto</label>
+                        <input type="file" name="photo" class="form-control @error("photo") is-invalid @enderror"
+                            accept="image/jpeg,image/png,image/webp" required>
+                        @error("photo") <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Caption</label>
+                        <input type="text" name="caption" class="form-control" value="{{ old("caption") }}">
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Urutan</label>
+                            <input type="number" name="sort_order" class="form-control" value="{{ old("sort_order",0) }}" min="0">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Aktif</label>
+                            <div class="form-check mt-2">
+                                <input type="checkbox" name="is_active" class="form-check-input" value="1" checked id="active">
+                                <label class="form-check-label" for="active">Tampilkan</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-upload me-1"></i> Upload</button>
+                        <a href="{{ route("admin.galleries.index") }}" class="btn btn-outline-secondary">Batal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
